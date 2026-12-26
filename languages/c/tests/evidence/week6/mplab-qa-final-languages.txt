@@ -1,0 +1,30 @@
+[PASS] GET /api/languages - 10 languages in spec order; available=['c', 'cpp', 'java', 'python', 'javascript', 'go', 'ruby', 'php', 'haskell', 'prolog']
+[PASS] OPTIONS /api/execute (CORS preflight)
+[PASS] GET /api/examples/cpp (404 fallback)
+[PASS] POST /api/execute (unsupported_language)
+[PASS] php:success - 16 ms
+[PASS] php:stdin - 12 ms
+[PASS] php:compile_error - None ms
+[PASS] php:runtime_error - 35 ms
+[PASS] php:output_cap - 16 ms
+[PASS] php:timeout - 5000 ms
+[PASS] haskell:success - 2827 ms
+[PASS] haskell:stdin - 2223 ms
+[PASS] haskell:compile_error - None ms
+[PASS] haskell:runtime_error - 515 ms
+[PASS] haskell:output_cap - 514 ms
+[PASS] haskell:timeout - 5000 ms
+[PASS] prolog:success - 465 ms
+[PASS] prolog:stdin - 517 ms
+[PASS] prolog:compile_error - None ms
+[PASS] prolog:runtime_error - 465 ms
+[PASS] prolog:output_cap - 466 ms
+[PASS] prolog:timeout - 5000 ms
+[FAIL] go:success - http=200, expected success, got {'execution_time_ms': None, 'exit_code': None, 'status': 'internal_error', 'stderr': 'The Go module failed: exited with code 127.', 'stdout': ''}
+[FAIL] go:stdin - http=200, expected success, got {'execution_time_ms': None, 'exit_code': None, 'status': 'internal_error', 'stderr': 'The Go module failed: exited with code 127.', 'stdout': ''}
+[FAIL] go:compile_error - http=200, expected compile_error, got {'execution_time_ms': None, 'exit_code': None, 'status': 'internal_error', 'stderr': 'The Go module failed: exited with code 127.', 'stdout': ''}
+[FAIL] go:runtime_error - http=200, expected runtime_error, got {'execution_time_ms': None, 'exit_code': None, 'status': 'internal_error', 'stderr': 'The Go module failed: exited with code 127.', 'stdout': ''}
+[FAIL] go:output_cap - http=200, expected success, got {'execution_time_ms': None, 'exit_code': None, 'status': 'internal_error', 'stderr': 'The Go module failed: exited with code 127.', 'stdout': ''}
+[FAIL] go:timeout - http=200, expected timeout, got {'execution_time_ms': None, 'exit_code': None, 'status': 'internal_error', 'stderr': 'The Go module failed: exited with code 127.', 'stdout': ''}
+[FAIL] concurrency (4 parallel) - (3, 200, None, {'execution_time_ms': None, 'exit_code': None, 'status': 'internal_error', 'stderr': 'The Go module failed: exited with code 127.', 'stdout': ''})
+Summary: 22 passed, 0 skipped, 7 failed
