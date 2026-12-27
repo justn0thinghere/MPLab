@@ -14,6 +14,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 )
@@ -85,6 +86,9 @@ func Execute(req Request) Response {
 		"--memory-swap=256m",
 		"--cpus=1",
 		"--network=none",
+		"--pids-limit=64",
+		"--cap-drop=ALL",
+		"--security-opt=no-new-privileges",
 		"-v", dir+":/work",
 		"-w", "/work",
 		"--entrypoint", "go",
@@ -102,6 +106,9 @@ func Execute(req Request) Response {
 		if !errors.As(err, &ee) {
 			return internalError("could not start Docker for compilation: " + err.Error())
 		}
+		if ee.ExitCode() == 125 { // Docker itself failed, e.g. the mplab-go image is missing
+			return internalError("Docker could not start the compile container: " + buildOut.String())
+		}
 		return Response{Status: "compile_error", Stderr: buildOut.String()}
 	}
 
@@ -116,7 +123,12 @@ func Execute(req Request) Response {
 		"--memory-swap=256m",
 		"--cpus=1",
 		"--network=none",
-		"-v", dir+":/work",
+		"--pids-limit=64",
+		"--read-only",
+		"--tmpfs", "/tmp:rw,noexec,nosuid,size=64m",
+		"--cap-drop=ALL",
+		"--security-opt=no-new-privileges",
+		"-v", dir+":/work:ro",
 		"-w", "/work",
 		"--entrypoint", "/work/prog",
 		dockerImage,
@@ -136,6 +148,9 @@ func Execute(req Request) Response {
 		_ = exec.Command("docker", "rm", "-f", runName).Run()
 		limit := runTimeout.Milliseconds()
 		resp.Status, resp.ExecutionTimeMs = "timeout", &limit // exit_code stays null
+	case err != nil && exitCode(err) == 125 && strings.Contains(resp.Stderr, "docker: "):
+		// Docker itself failed (e.g. image missing), not the student's program
+		return internalError("Docker could not start the run container: " + resp.Stderr)
 	case err != nil:
 		code := exitCode(err)
 		resp.Status, resp.ExitCode, resp.ExecutionTimeMs = "runtime_error", &code, &elapsed
