@@ -30,6 +30,135 @@ Check that Go is connected:
 curl -s localhost:8000/api/languages     # "go" should show "available": true
 ```
 
+## Installation guide (Task B)
+
+MPLab needs the Go toolchain in two places:
+
+| Where | What it's for | How it's installed |
+| --- | --- | --- |
+| Inside the `mplab-go` Docker image | Compiling and running student code in the sandbox | Automatically, by `docker build -t mplab-go languages/go` (based on `golang:1.23-alpine`) |
+| On the host (faculty VM or your laptop) | Building the `executor` program that `execute` starts | By hand, with the steps below |
+
+Any Go release from 1.23 onwards works on the host. Download the file for your system from [go.dev/dl](https://go.dev/dl/).
+
+### Linux (faculty VM)
+
+```bash
+# 1. Download the release for your machine (replace <VERSION>, e.g. 1.23.x or newer)
+wget https://go.dev/dl/go<VERSION>.linux-amd64.tar.gz
+
+# 2. Remove any old installation and unpack the new one into /usr/local/go
+sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go<VERSION>.linux-amd64.tar.gz
+
+# 3. Add Go to the PATH (put this line in ~/.profile or ~/.bashrc to keep it)
+export PATH=$PATH:/usr/local/go/bin
+```
+
+On an ARM machine, use the `linux-arm64` file instead.
+
+### macOS
+
+Download and open the `.pkg` installer from [go.dev/dl](https://go.dev/dl/), or install with Homebrew:
+
+```bash
+brew install go
+```
+
+### Windows
+
+Download and run the `.msi` installer from [go.dev/dl](https://go.dev/dl/), then open a new terminal.
+
+### Check the installation
+
+```bash
+go version
+```
+
+It should print the installed version, for example `go version go1.24.7 linux/amd64`.
+
+### Command-line demonstration
+
+These show the Go toolchain working on its own, before MPLab is involved.
+
+**1. Run a program directly.** `go run` compiles to a temporary folder and runs the result:
+
+```go
+// hello.go
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("Hello from Go!")
+}
+```
+
+```text
+$ go run hello.go
+Hello from Go!
+```
+
+**2. Compile, then run the binary.** `go build` produces one standalone executable with no runtime to install. This is what MPLab's executor does inside the sandbox:
+
+```text
+$ go build -o hello hello.go
+$ ./hello
+Hello from Go!
+```
+
+**3. A compile error.** The compiler rejects the program before anything runs. In MPLab this is a `compile_error`:
+
+```go
+// broken.go
+package main
+
+import "fmt"
+
+func main() {
+	x := 5
+	fmt.Println("missing quote)
+}
+```
+
+```text
+$ go build broken.go
+# command-line-arguments
+./broken.go:7:29: newline in string
+./broken.go:7:29: syntax error: unexpected newline in argument list; possibly missing comma or )
+```
+
+**4. A runtime error.** The program compiles but crashes while running. Go reports a `panic` and the program exits with code 2. In MPLab this is a `runtime_error` with `exit_code` 2:
+
+```go
+// panic.go
+package main
+
+import "fmt"
+
+func main() {
+	nums := []int{1, 2, 3}
+	fmt.Println(nums[5])
+}
+```
+
+```text
+$ go build -o panic panic.go
+$ ./panic
+panic: runtime error: index out of range [5] with length 3
+
+goroutine 1 [running]:
+main.main()
+	/path/to/panic.go:7 +0x17
+$ echo $?
+2
+```
+
+`go run panic.go` shows the same panic but exits with 1, because `go run` reports its own status. MPLab runs the built binary, so it sees the program's real exit code, 2.
+
+### Uninstalling or upgrading
+
+On Linux, delete `/usr/local/go` and remove it from the PATH, then repeat the steps above with the new version. Afterwards, rebuild MPLab's executor with `go build -o languages/go/executor languages/go/executor.go`.
+
 ## How it works
 
 1. `execute` starts `executor`.
