@@ -74,4 +74,9 @@ languages/java/
 > **Warning — `ApiServer` is for local development only.**
 > Do **not** run `ApiServer` on the faculty VM, and never bind it to `0.0.0.0` with `MPLAB_SANDBOX=local` (it refuses to start in that configuration). On the VM, all traffic goes through the Group 2 execution controller calling `languages/java/execute`.
 
+## Documentation
+
+* **Task A — Java Language Investigation:** [`docs/language-investigation.md`](docs/language-investigation.md)
+* **Task B — OpenJDK Installation Guide:** [`docs/installation.md`](docs/installation.md)
+
 See [`API_SPEC.md`](../../API_SPEC.md) for the authoritative status values, limits, and module contract.
