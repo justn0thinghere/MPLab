@@ -10,7 +10,7 @@ Every service finds the file through one environment variable:
 
 | Where | `MPLAB_DB` |
 | --- | --- |
-| Faculty VM | `[AGREED PATH, /srv/mplab/data/mplab.db]` |
+| Faculty VM | `/srv/mplab/data/mplab.db` |
 | Local development | not set: defaults to `mplab.db` in the repository root |
 
 The file is never committed: `*.db` is in the root `.gitignore`.
@@ -21,7 +21,7 @@ From the repository root:
 
 ```bash
 python3 database/init_db.py            # create or update the tables
-python3 database/init_db.py --check    # list the tables, change nothing
+python3 database/init_db.py --check    # check every group's tables exist (exit 1 if not)
 ```
 
 Run it once before starting the services, and again whenever a group adds a table. It is safe to rerun: existing tables and data are never changed.
@@ -45,7 +45,7 @@ Run it once before starting the services, and again whenever a group adds a tabl
 ## Adding your group's tables
 
 1. Put your `CREATE TABLE IF NOT EXISTS ...` statements in a `schema.sql` in your service folder.
-2. Add it to `SQL_SCHEMAS` in `init_db.py`.
+2. Add it to `SQL_SCHEMAS` in `init_db.py`. If your service creates its tables in code instead, add their names to `CODE_TABLES` so `--check` expects them.
 3. Open a PR; Group 6 and Group 10 review.
 
 ## Deployment (Group 10)
