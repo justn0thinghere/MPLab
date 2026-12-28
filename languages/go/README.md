@@ -6,6 +6,45 @@
 
 This module receives a request in the format described in [API_SPEC.md](../../API_SPEC.md) (Section 1) and returns a response in the Section 2 format. The controller starts `languages/go/execute`, sends one request as JSON on stdin and reads one response from stdout (API_SPEC Section 7).
 
+
+## Language summary (Task A)
+
+Go (often called Golang) is an open-source, compiled programming language designed at Google by Robert Griesemer, Rob Pike, and Ken Thompson (first announced in 2009, with Go 1.0 released in 2012). It was created to combine the readability and fast development cycle of dynamic languages with the performance, static safety, and straightforward deployment of compiled languages.
+
+### At a glance
+
+| Property | Go |
+| --- | --- |
+| **Execution model** | Compiled directly to a native, standalone binary (no VM or external runtime needed) |
+| **Typing** | Statically and strongly typed, with type inference (for example, `:=`) |
+| **Memory management** | Automatic garbage collection; supports pointers without pointer arithmetic |
+| **Paradigms** | Imperative/procedural, concurrent (goroutines and channels), composition over inheritance |
+| **Error handling** | Explicit `error` return values (with `panic`/`recover` reserved for unrecoverable failures) |
+| **Standard tooling** | Built-in `go run`, `go build`, `go test`, `go fmt`, and `go mod` |
+| **Version in MPLab** | Go 1.23 inside the `mplab-go` Docker image (`Go 1.23 or later` on the host) |
+
+### Key characteristics
+
+- **Minimal syntax and fast compilation:** Go has a compact set of 25 keywords and an enforced formatting standard (`gofmt`), making unfamiliar code easy to read and quick to compile.
+- **Built-in concurrency:** Lightweight goroutines and typed channels (`chan`, `select`) let programs run work concurrently without managing raw OS threads directly.
+- **Interfaces and composition:** Instead of class hierarchies or an `implements` keyword, Go uses struct embedding for reuse and satisfies interfaces implicitly whenever a type defines the required methods.
+- **Explicit error paths:** Functions return errors as ordinary values rather than throwing `try`/`catch` exceptions, keeping failure handling visible at the call site. `defer` handles cleanup reliably before a function returns.
+- **Runtime safety and easy deployment:** Automatic bounds checks catch invalid indexing with a runtime `panic` (exit code `2`, as shown in Task B), garbage collection eliminates most manual memory bugs, and `go build` outputs a single executable ready to run in a minimal container.
+
+### Strengths and trade-offs
+
+| Strengths | Trade-offs |
+| --- | --- |
+| Simple, readable syntax with a short learning curve | Repetitive `if err != nil` boilerplate in error-heavy code |
+| Fast builds and low-overhead native performance | Garbage collection adds small runtime overhead compared to manual memory languages (e.g., C, Rust) |
+| Strong standard library for networking, HTTP, JSON, and testing | No classical inheritance, method overloading, or operator overloading |
+| Single-binary builds suited to containers and sandboxed execution | Fewer abstractions for highly complex OOP or metaprogramming patterns |
+
+### Common uses
+
+Go is widely used for cloud infrastructure and container tooling (such as Docker and Kubernetes), backend APIs and microservices, command-line tools, and networked systems. Its fast compilation and self-contained binaries also fit well in MPLab's `mplab-go` sandbox, where student code is compiled and executed in isolated containers with no extra runtime to install.
+
+
 ## Host requirements
 
 | Requirement | Why |
