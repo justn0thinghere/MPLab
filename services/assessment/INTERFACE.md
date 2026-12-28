@@ -270,7 +270,7 @@ For a basic validation test, we can leave out `question_id` and check whether th
 Run the HTTP API tests from the project root:
 
 ```powershell
-python -m unittest services.assessment.tests.test_server -v
+python -m unittest services.assessment.tests.test_assessment_server -v
 ```
 
 To run the complete assessment test suite:

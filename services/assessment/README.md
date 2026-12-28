@@ -213,7 +213,7 @@ A successful grading request also needs Group 2's controller and Group 4's lectu
 Run the HTTP server unit tests:
 
 ```powershell
-python -m unittest services.assessment.tests.test_server -v
+python -m unittest services.assessment.tests.test_assessment_server -v
 ```
 
 Run all assessment tests:
