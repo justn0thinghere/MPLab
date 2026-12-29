@@ -1,0 +1,30 @@
+[PASS] GET /api/languages - 10 languages in spec order; available=['c', 'cpp', 'java', 'python', 'javascript', 'go', 'ruby', 'php', 'haskell', 'prolog']
+[PASS] OPTIONS /api/execute (CORS preflight)
+[PASS] GET /api/examples/cpp (404 fallback)
+[PASS] POST /api/execute (unsupported_language)
+[PASS] java:success - 456 ms
+[PASS] java:stdin - 420 ms
+[PASS] java:compile_error - None ms
+[PASS] java:runtime_error - 420 ms
+[PASS] java:output_cap - 400 ms
+[PASS] java:timeout - 5000 ms
+[PASS] python:success - 83 ms
+[PASS] python:stdin - 73 ms
+[PASS] python:compile_error - None ms
+[PASS] python:runtime_error - 276 ms
+[PASS] python:output_cap - 73 ms
+[PASS] python:timeout - 5000 ms
+[PASS] javascript:success - 451 ms
+[PASS] javascript:stdin - 416 ms
+[PASS] javascript:compile_error - None ms
+[PASS] javascript:runtime_error - 388 ms
+[PASS] javascript:output_cap - 406 ms
+[PASS] javascript:timeout - 5000 ms
+[PASS] ruby:success - 468 ms
+[PASS] ruby:stdin - 458 ms
+[PASS] ruby:compile_error - None ms
+[PASS] ruby:runtime_error - 506 ms
+[PASS] ruby:output_cap - 515 ms
+[PASS] ruby:timeout - 5000 ms
+[PASS] concurrency (4 parallel) - across ['java', 'python', 'javascript', 'ruby']
+Summary: 29 passed, 0 skipped, 0 failed
