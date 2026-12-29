@@ -280,7 +280,11 @@ function renderQuestionsTab(body, params, state) {
         })
       : null;
 
-    const delBtn = ex.id
+    // Group 4's question service uses an archive-first policy and refuses DELETE (HTTP 405),
+    // so only show the Delete button in local demo mode.
+    const isDemo = (await dataMode()) === "demo";
+    if (state.gone) return;
+    const delBtn = ex.id && isDemo
       ? button("Delete question", {
           variant: "ghost",
           onClick: async () => {
